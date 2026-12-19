@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benjamín Julio Vera · Datos territoriales, movilidad y SIG</title>
+  <meta name="description" content="Ingeniero Civil en Geografía (USACH). Análisis de datos de movilidad y transporte, SIG y desarrollo de plataformas geoespaciales en Santiago de Chile.">
+  <meta name="theme-color" content="#0F4C5C">
+
+  <!-- Vista previa al compartir en LinkedIn, WhatsApp, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Benjamín Julio Vera · Datos territoriales, movilidad y SIG">
+  <meta property="og:description" content="Portafolio: plataformas geoespaciales, visores de transporte y herramientas de datos abiertos.">
+  <meta property="og:image" content="https://benjajul.github.io/portafolio/assets/img/proyectos/visor-gtfs-0.webp">
+  <meta property="og:url" content="https://benjajul.github.io/portafolio/">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F4C5C'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EBJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Aplica el tema guardado antes de pintar, para evitar parpadeo
+    (function () {
+      var t = localStorage.getItem("tema");
+      if (t) document.documentElement.setAttribute("data-tema", t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ NAVEGACIÓN ============ -->
+  <header class="nav" id="nav">
+    <div class="contenedor nav__fila">
+      <a href="#inicio" class="nav__marca" aria-label="Inicio">
+        <span class="nav__logo">BJ</span>
+        <span class="nav__nombre">Benjamín Julio</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav__menu" id="menu">
+          <li><a href="#perfil">Perfil</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="nav__acciones">
+        <button class="btn-icono" id="btn-tema" type="button" aria-label="Cambiar modo claro u oscuro">
+          <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn--primario btn--chico" href="assets/cv/CV_Benjamin_Julio_Vera.pdf" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span>CV</span>
+        </a>
+        <button class="btn-icono nav__hamburguesa" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============ PORTADA ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__fondo" aria-hidden="true"></div>
+      <div class="contenedor hero__grid">
+        <div class="hero__texto">
+          <p class="eyebrow">Ingeniero Civil en Geografía · USACH</p>
+          <h1>Benjamín Julio Vera</h1>
+          <p class="hero__titular">Datos de movilidad, transporte y territorio convertidos en herramientas que cualquiera puede usar.</p>
+          <div class="hero__botones">
+            <a class="btn btn--primario" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn--secundario" href="assets/cv/CV_Benjamin_Julio_Vera.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              Descargar CV
+            </a>
+          </div>
+          <ul class="redes" aria-label="Redes y contacto">
+            <li><a href="https://www.linkedin.com/in/benjam%C3%ADn-julio-vera-36a327254/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="relleno"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a></li>
+            <li><a href="https://github.com/benjajul" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="relleno"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></li>
+            <li><a href="mailto:benjamin.julio@usach.cl" aria-label="Correo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="hero__foto">
+          <!-- Para poner tu foto: guarda una imagen cuadrada en assets/img/foto-perfil.jpg -->
+          <div class="foto" id="foto">
+            <img src="assets/img/foto-perfil.jpg" alt="Foto de Benjamín Julio Vera" id="foto-img" width="320" height="320">
+            <span class="foto__iniciales" aria-hidden="true">BJ</span>
+          </div>
+          <div class="hero__chip hero__chip--a">GTFS · Pathways</div>
+          <div class="hero__chip hero__chip--b">SIG · Python · R</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERFIL ============ -->
+    <section class="seccion" id="perfil">
+      <div class="contenedor perfil">
+        <div>
+          <p class="eyebrow">Perfil</p>
+          <h2>Sobre mí</h2>
+          <p class="lead">Soy Ingeniero Civil en Geografía de la Universidad de Santiago de Chile, con Minor en Ciencia de Datos. Trabajo en la intersección entre datos, territorio y movilidad: proceso bases de gran volumen (tarjetas de transporte público, GTFS, censos), las analizo espacialmente y las convierto en plataformas web que equipos técnicos, municipios y comunidades pueden usar.</p>
+          <p>Actualmente soy Analista Territorial y de Datos Geoespaciales en el Observatorio de Seguridad de la Municipalidad de Lo Barnechea, profesional de apoyo en el proyecto GeoReLab (USACH, ANID) e Investigador Asociado del Colaboratorio Territorial Popular. He participado en proyectos FONDECYT, soy coautor de publicaciones científicas sobre optimización aplicada a movilidad y gestión de riesgo, y hago clases de análisis espacial para las ciencias sociales.</p>
+        </div>
+        <ul class="cifras">
+          <li><strong>+3</strong><span>años en datos de movilidad y transporte</span></li>
+          <li><strong>6</strong><span>plataformas públicas en línea</span></li>
+          <li><strong>2</strong><span>publicaciones científicas</span></li>
+          <li><strong>2018</strong><span>año en que empecé a hacer docencia universitaria</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="seccion seccion--alt" id="servicios">
+      <div class="contenedor">
+        <p class="eyebrow">Servicios</p>
+        <h2>En qué puedo ayudar</h2>
+        <div class="servicios">
+          <article class="servicio">
+            <div class="servicio__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l2-4M16 21l-2-4"/><circle cx="8.5" cy="14" r=".5"/><circle cx="15.5" cy="14" r=".5"/></svg></div>
+            <h3>Datos de movilidad y transporte</h3>
+            <p>Procesamiento de tarjetas BIP/TAM, feeds GTFS y GTFS Pathways, control de calidad y análisis de patrones de viaje.</p>
+            <a href="#" data-abrir="visor-gtfs" class="servicio__enlace">Ver Pathways 3D →</a>
+          </article>
+          <article class="servicio">
+            <div class="servicio__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+            <h3>SIG y cartografía</h3>
+            <p>Análisis espacial, mapas temáticos y bivariados, catastros georreferenciados y análisis de vulnerabilidad territorial.</p>
+            <a href="#" data-abrir="clase-mapeo-censo" class="servicio__enlace">Ver mapeo censal →</a>
+          </article>
+          <article class="servicio">
+            <div class="servicio__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/><circle cx="12" cy="13" r="2"/></svg></div>
+            <h3>Visores y plataformas geoespaciales</h3>
+            <p>Herramientas web interactivas para explorar datos territoriales, pensadas para personas que no usan SIG.</p>
+            <a href="#" data-abrir="visores-colaboratorio" class="servicio__enlace">Ver Colaboratorio →</a>
+          </article>
+          <article class="servicio">
+            <div class="servicio__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+            <h3>Geocodificación y limpieza de datos</h3>
+            <p>Direcciones y coordenadas convertidas en capas listas para QGIS, ArcGIS o Google Earth, con validación por comuna.</p>
+            <a href="#" data-abrir="geochile-coding" class="servicio__enlace">Ver GeoChile-Coding →</a>
+          </article>
+          <article class="servicio">
+            <div class="servicio__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 4 3 5-7"/><circle cx="19" cy="7" r="1.5"/></svg></div>
+            <h3>Modelación y optimización</h3>
+            <p>Modelos de demanda de transporte, elección discreta y localización óptima (CPLEX, PuLP) para apoyar decisiones.</p>
+            <a href="#publicaciones" class="servicio__enlace">Ver publicaciones →</a>
+          </article>
+          <article class="servicio">
+            <div class="servicio__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div>
+            <h3>Docencia y capacitación</h3>
+            <p>Talleres y clases de análisis espacial con Python, R y QGIS, adaptados a equipos sin experiencia previa.</p>
+            <a href="#" data-abrir="clase-mapeo-censo" class="servicio__enlace">Ver material docente →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROYECTOS ============ -->
+    <section class="seccion" id="proyectos">
+      <div class="contenedor">
+        <p class="eyebrow">Portafolio</p>
+        <h2>Proyectos públicos</h2>
+        <p class="sub">Todas son herramientas en línea que puedes abrir y usar. Haz clic en una tarjeta para ver el detalle.</p>
+        <div class="filtros" role="group" aria-label="Filtrar proyectos">
+          <button type="button" class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filtro" data-filtro="movilidad" aria-pressed="false">Movilidad y transporte</button>
+          <button type="button" class="filtro" data-filtro="territorio" aria-pressed="false">Territorio y comunidad</button>
+          <button type="button" class="filtro" data-filtro="datos" aria-pressed="false">Herramientas de datos</button>
+          <button type="button" class="filtro" data-filtro="educacion" aria-pressed="false">Educación</button>
+        </div>
+        <div class="proyectos" id="grilla-proyectos" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section class="seccion seccion--alt" id="experiencia">
+      <div class="contenedor exp">
+        <div>
+          <p class="eyebrow">Trayectoria</p>
+          <h2>Experiencia</h2>
+          <ol class="timeline">
+            <li>
+              <span class="timeline__fecha">nov 2026 – actualidad</span>
+              <h3>Analista Territorial y de Datos Geoespaciales</h3>
+              <p class="timeline__org">Observatorio de Seguridad · Municipalidad de Lo Barnechea</p>
+              <p>Análisis territorial aplicado a la gestión de seguridad pública con Python, R, ArcGIS Pro/Online y QGIS.</p>
+            </li>
+            <li>
+              <span class="timeline__fecha">jun 2026 – actualidad</span>
+              <h3>Profesional de apoyo · Sistematización geoespacial</h3>
+              <p class="timeline__org">USACH · Proyecto GeoReLab, ANID FIUF-137139</p>
+              <p>Sistematización de información geoespacial y revisión de modelos espaciales para valorizar elementos críticos y estratégicos desde relaves mineros.</p>
+            </li>
+            <li>
+              <span class="timeline__fecha">may 2026 – actualidad</span>
+              <h3>Investigador Asociado</h3>
+              <p class="timeline__org">Colaboratorio Territorial Popular</p>
+              <p>Liderazgo de equipos de investigación y desarrollo de plataformas geoespaciales con organizaciones de San Ramón.</p>
+            </li>
+            <li>
+              <span class="timeline__fecha">oct – nov 2025</span>
+              <h3>Gestión y modelado de datos de transporte público</h3>
+              <p class="timeline__org">TransApp</p>
+              <p>Generación de GTFS Pathways para la red de Metro de Santiago, con un ejecutable propio para gestionar la base y modelar estaciones.</p>
+            </li>
+            <li>
+              <span class="timeline__fecha">nov 2022 – may 2025</span>
+              <h3>Ayudante de procesamiento de datos geoespaciales</h3>
+              <p class="timeline__org">Data Research</p>
+              <p>Capas geoespaciales para gestión territorial (servidumbres, derechos de agua, propiedad) en proyectos de catastro y factibilidad.</p>
+            </li>
+            <li>
+              <span class="timeline__fecha">ene – jun 2023</span>
+              <h3>Analista de datos · Movilidad de personas mayores</h3>
+              <p class="timeline__org">FONDECYT de Iniciación Nº 11220220 · The place of urban ageing</p>
+              <p>Análisis de transacciones BIP y TAM (DTPM) de personas mayores en Santiago para estudiar patrones de viaje y vulnerabilidad urbana.</p>
+            </li>
+            <li>
+              <span class="timeline__fecha">2018 – 2026</span>
+              <h3>Docencia</h3>
+              <p class="timeline__org">Universidad de Santiago de Chile</p>
+              <p>Docente invitado en el Magíster en Metodologías Críticas para la Investigación Social (2026). Ayudante de cátedra en Ingeniería en Transportes, Optimización Matemática, Introducción a la Geomática y Cálculo I (2018–2024).</p>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="exp__lateral">
+          <div class="tarjeta" id="publicaciones">
+            <h3>Publicaciones</h3>
+            <ul class="publicaciones">
+              <li>
+                <a href="https://doi.org/10.1016/j.trpro.2023.11.079" target="_blank" rel="noopener">Spatial allocation of polling places considering urban mobility applied to Santiago, Chile</a>
+                <span>Transportation Research Procedia · XV Congreso de Ingeniería del Transporte, 2023 · Coautor</span>
+              </li>
+              <li>
+                <a href="https://www.mdpi.com/1999-4907/15/1/201" target="_blank" rel="noopener">Water Reservoir Placement Methodology for Forest Firefighting: A Case Study of Valparaíso, Chile</a>
+                <span>Forests, MDPI, 2024 · Colaborador</span>
+              </li>
+            </ul>
+          </div>
+          <div class="tarjeta">
+            <h3>Formación</h3>
+            <ul class="formacion">
+              <li><strong>Ingeniería Civil en Geografía</strong><span>Universidad de Santiago de Chile · 2017–2025</span></li>
+              <li><strong>Minor en Ciencia de Datos</strong><span>Universidad de Santiago de Chile · 2022–2023</span></li>
+            </ul>
+          </div>
+          <div class="tarjeta">
+            <h3>Herramientas</h3>
+            <div class="chips">
+              <span>Python</span><span>R</span><span>SQL · PostgreSQL</span><span>GeoPandas</span>
+              <span>QGIS</span><span>ArcGIS Pro / Online</span><span>GTFS · Pathways</span>
+              <span>CPLEX · PuLP</span><span>Streamlit</span><span>Quarto</span><span>Git · GitHub</span>
+            </div>
+            <p class="idiomas">Español nativo · Inglés básico</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="seccion contacto" id="contacto">
+      <div class="contenedor contacto__caja">
+        <div>
+          <p class="eyebrow eyebrow--claro">Contacto</p>
+          <h2>Conversemos</h2>
+          <p>¿Tienes un proyecto con datos territoriales, de movilidad o un equipo que necesita una herramienta a medida? Escríbeme.</p>
+        </div>
+        <ul class="contacto__lista">
+          <li><a href="mailto:benjamin.julio@usach.cl">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            benjamin.julio@usach.cl</a></li>
+          <li><a href="https://www.linkedin.com/in/benjam%C3%ADn-julio-vera-36a327254/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="relleno"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+            LinkedIn</a></li>
+          <li><a href="https://github.com/benjajul" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="relleno"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+            github.com/benjajul</a></li>
+          <li><span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Santiago, Chile</span></li>
+        </ul>
+        <a class="btn btn--claro btn--grande" href="assets/cv/CV_Benjamin_Julio_Vera.pdf" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Descargar CV (PDF)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© <span id="anio">2026</span> Benjamín Julio Vera · Hecho con HTML, CSS y JavaScript, publicado en GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- ============ FICHA DE PROYECTO (modal) ============ -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+    <div class="modal__cuerpo">
+      <button class="btn-icono modal__cerrar" type="button" id="modal-cerrar" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="galeria">
+        <img id="modal-img" alt="">
+        <div class="galeria__miniaturas" id="modal-miniaturas"></div>
+      </div>
+      <div class="modal__texto">
+        <div class="etiquetas" id="modal-etiquetas"></div>
+        <h3 id="modal-titulo"></h3>
+        <p id="modal-descripcion"></p>
+        <h4>Qué hace</h4>
+        <ul id="modal-funciones"></ul>
+        <h4>Datos</h4>
+        <p id="modal-datos"></p>
+        <p class="aviso" id="modal-aviso" hidden>Esta app está alojada en Streamlit Cloud: si nadie la usó hace un rato, puede tardar unos segundos en despertar.</p>
+        <div class="modal__botones" id="modal-botones"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/proyectos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
