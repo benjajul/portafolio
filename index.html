@@ -41,7 +41,7 @@
         <ul class="nav__menu" id="menu">
           <li><a href="#perfil">Perfil</a></li>
           <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#trabajos">Trabajos</a></li>
           <li><a href="#experiencia">Experiencia</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
@@ -72,8 +72,9 @@
           <h1>Benjamín Julio Vera</h1>
           <p class="hero__titular">Datos de movilidad, transporte y territorio convertidos en herramientas que cualquiera puede usar.</p>
           <div class="hero__botones">
-            <a class="btn btn--primario" href="#proyectos">Ver proyectos</a>
-            <a class="btn btn--secundario" href="assets/cv/CV_Benjamin_Julio_Vera.pdf" download>
+            <a class="btn btn--primario" href="#trabajos">Ver trabajos</a>
+            <a class="btn btn--secundario" href="#contacto">Contactar</a>
+            <a class="btn btn--texto" href="assets/cv/CV_Benjamin_Julio_Vera.pdf" download>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
               Descargar CV
             </a>
@@ -110,7 +111,7 @@
         </div>
         <ul class="cifras">
           <li><strong>+3</strong><span>años en datos de movilidad y transporte</span></li>
-          <li><strong>6</strong><span>plataformas públicas en línea</span></li>
+          <li><strong>6</strong><span>trabajos públicos que puedes abrir y probar</span></li>
           <li><strong>2</strong><span>publicaciones científicas</span></li>
           <li><strong>2018</strong><span>año en que empecé a hacer docencia universitaria</span></li>
         </ul>
@@ -164,18 +165,13 @@
     </section>
 
     <!-- ============ PROYECTOS ============ -->
-    <section class="seccion" id="proyectos">
+    <section class="seccion" id="trabajos">
       <div class="contenedor">
         <p class="eyebrow">Portafolio</p>
-        <h2>Proyectos públicos</h2>
-        <p class="sub">Todas son herramientas en línea que puedes abrir y usar. Haz clic en una tarjeta para ver el detalle.</p>
-        <div class="filtros" role="group" aria-label="Filtrar proyectos">
-          <button type="button" class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
-          <button type="button" class="filtro" data-filtro="movilidad" aria-pressed="false">Movilidad y transporte</button>
-          <button type="button" class="filtro" data-filtro="territorio" aria-pressed="false">Territorio y comunidad</button>
-          <button type="button" class="filtro" data-filtro="datos" aria-pressed="false">Herramientas de datos</button>
-          <button type="button" class="filtro" data-filtro="educacion" aria-pressed="false">Educación</button>
-        </div>
+        <h2>Trabajos y proyectos</h2>
+        <p class="sub">Casos aplicados, proyectos funcionales y material docente en análisis territorial, movilidad y herramientas web. Todos están en línea y se pueden abrir. Cada ficha indica qué tipo de trabajo es, en qué estado está, qué hice yo y qué límites tiene.</p>
+        <dl class="tipos" id="tipos"></dl>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabajos por tipo"></div>
         <div class="proyectos" id="grilla-proyectos" aria-live="polite"></div>
       </div>
     </section>
@@ -316,10 +312,19 @@
         <div class="etiquetas" id="modal-etiquetas"></div>
         <h3 id="modal-titulo"></h3>
         <p id="modal-descripcion"></p>
+        <p class="modal__estado" id="modal-estado"></p>
+        <h4>Problema o pregunta</h4>
+        <p id="modal-problema"></p>
         <h4>Qué hace</h4>
         <ul id="modal-funciones"></ul>
+        <div id="modal-aporte-bloque">
+          <h4>Mi aporte</h4>
+          <p id="modal-aporte"></p>
+        </div>
         <h4>Datos</h4>
         <p id="modal-datos"></p>
+        <h4>Límites</h4>
+        <ul id="modal-limites"></ul>
         <p class="aviso" id="modal-aviso" hidden>Esta app está alojada en Streamlit Cloud: si nadie la usó hace un rato, puede tardar unos segundos en despertar.</p>
         <div class="modal__botones" id="modal-botones"></div>
       </div>

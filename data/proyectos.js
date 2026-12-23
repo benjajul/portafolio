@@ -2,11 +2,18 @@
   Proyectos del portafolio.
   Para agregar uno nuevo: copia un bloque { ... }, cambia los textos
   y deja sus capturas en assets/img/proyectos/ (formato WebP o JPG, 1200x750).
-  Categorías válidas: "movilidad", "territorio", "educacion", "datos".
+  Categorías (tema) válidas: "movilidad", "territorio", "educacion", "datos".
+  Tipos válidos: ver window.TIPOS al final. "estado" es texto libre.
+  "aportacion" describe qué hiciste tú; si queda vacío, la ficha no muestra esa sección.
 */
 window.PROYECTOS = [
   {
     id: "visor-gtfs",
+    tipo: "prototipo",
+    estado: "En desarrollo activo",
+    problema: "¿Cuánto tarda realmente una persona en llegar desde la calle hasta el andén, y qué estaciones dejan sin ruta a quien no puede usar escaleras?",
+    aportacion: "Proyecto personal. Nace de mi trabajo en TransApp, donde armé un sistema de grafos para visualizar los datos a medida que se ingresaban al sistema GTFS. Aquí lo desarrollé por mi cuenta con más funciones, y seguirá creciendo.",
+    limites: ["Combina datos del feed GTFS con datos modelados y simulaciones ilustrativas; cada dato indica su origen", "Los tiempos son estimaciones del modelo, no mediciones en terreno"],
     titulo: "Metro de Santiago · Pathways 3D",
     resumen: "Visor 3D de las estaciones del Metro de Santiago construido desde el feed GTFS Pathways, con tiempos puerta a puerta y accesibilidad.",
     descripcion: "Modela en 3D las 126 estaciones del Metro de Santiago a partir del feed GTFS (incluida la extensión Pathways) y muestra cómo se mueven las personas según la hora, el día y el tipo de usuario. Se puede recorrer con una guía o explorar libremente.",
@@ -27,6 +34,11 @@ window.PROYECTOS = [
   },
   {
     id: "visores-colaboratorio",
+    tipo: "caso",
+    estado: "En uso",
+    problema: "¿Cómo pueden las organizaciones de San Ramón consultar la historia de su territorio y los servicios municipales disponibles sin depender de herramientas técnicas?",
+    aportacion: "Formo parte del directorio del Colaboratorio Territorial Popular. Monté la plataforma y dirijo los dos proyectos que se muestran en ella: Memoria Histórica de San Ramón y Servicios Municipales.",
+    limites: ["Cubre solo la comuna de San Ramón", "El catálogo de servicios depende de la información publicada por el municipio y puede quedar desactualizado"],
     titulo: "Colaboratorio Territorial Popular · Visores",
     resumen: "Portal de visores geoespaciales para San Ramón: memoria histórica de La Bandera y buscador de servicios municipales.",
     descripcion: "Plataforma del Colaboratorio Territorial Popular, un espacio de trabajo entre la universidad y las organizaciones de San Ramón. Convierte censos, encuestas y registros en mapas y fichas que cualquier persona puede leer y usar.",
@@ -48,6 +60,11 @@ window.PROYECTOS = [
   },
   {
     id: "arriendo-santiago",
+    tipo: "prototipo",
+    estado: "En uso · se actualiza cada semana",
+    problema: "Buscar arriendo obliga a revisar varios portales por separado y casi ninguno permite filtrar por cercanía al metro.",
+    aportacion: "Proyecto personal, hecho por mí de principio a fin: recolección y limpieza semanal de los avisos, cruce con estaciones de metro, diseño de la interfaz y programación del sitio.",
+    limites: ["El precio y la disponibilidad deben confirmarse en el aviso original", "La mayoría de los avisos no trae ubicación, así que solo aparece en la lista y no en el mapa", "Depende de lo que publiquen los portales de origen"],
     titulo: "Arriendo Santiago",
     resumen: "Buscador que reúne más de 27 mil avisos de arriendo de tres portales, con filtros por metro, precio y características.",
     descripcion: "Reúne en un solo lugar los avisos de arriendo de departamentos de Portal Inmobiliario, Yapo y Chilepropiedades, actualizados cada semana, para no tener que revisar los portales uno por uno.",
@@ -68,6 +85,11 @@ window.PROYECTOS = [
   },
   {
     id: "geochile-coding",
+    tipo: "prototipo",
+    estado: "En uso",
+    problema: "Muchos equipos reciben planillas con direcciones o coordenadas en distintos datums y no tienen cómo llevarlas a un SIG sin programar.",
+    aportacion: "Proyecto personal, hecho por mí de principio a fin: limpieza de direcciones, conexión con los servicios de geocodificación, transformación de coordenadas y datums, y la aplicación web.",
+    limites: ["La geocodificación depende de servicios gratuitos (Nominatim, Photon) y de su límite de consultas", "Las direcciones ambiguas requieren revisión manual en el mapa"],
     titulo: "GeoChile-Coding",
     resumen: "Herramientas para convertir tablas de direcciones o coordenadas en capas geográficas listas para QGIS, ArcGIS y Google Earth.",
     descripcion: "Aplicación web que transforma tablas en información geográfica de Chile. Pensada para equipos que reciben planillas con direcciones o coordenadas y necesitan llevarlas a un SIG sin programar.",
@@ -89,6 +111,11 @@ window.PROYECTOS = [
   },
   {
     id: "plataforma-vocacional",
+    tipo: "prototipo",
+    estado: "Terminado",
+    problema: "La información para elegir y postular a ingeniería está repartida entre muchas fuentes y es difícil de comparar.",
+    aportacion: "Proyecto personal, hecho por mí de principio a fin: recopilación y ordenamiento de los datos públicos, cuestionario, simulador y diseño del sitio.",
+    limites: ["No reemplaza la información oficial del DEMRE ni de cada universidad", "Los puntajes de corte de años anteriores son referencias, no requisitos", "Cubre 52 carreras en 5 universidades de Santiago"],
     titulo: "Plataforma Vocacional · Ingeniería",
     resumen: "Orientación vocacional para comparar 52 carreras de ingeniería en 5 universidades de Santiago y simular el puntaje de postulación.",
     descripcion: "Ayuda a estudiantes a descubrir, entender y comparar carreras de ingeniería e Ingeniería Comercial con datos oficiales de admisión, empleabilidad y planes de estudio.",
@@ -109,6 +136,11 @@ window.PROYECTOS = [
   },
   {
     id: "clase-mapeo-censo",
+    tipo: "caso",
+    estado: "Dictada el 21 de octubre de 2026",
+    problema: "¿Dónde se concentran las personas de 60 años o más en el Gran Santiago y qué patrón territorial muestran?",
+    aportacion: "Diseñé y dicté la clase de principio a fin: preparación de los datos del Censo 2024, notebooks en Python (con código de referencia en R), mapas y sitio del material.",
+    limites: ["Cubre el Gran Santiago (32 comunas de la Provincia de Santiago, Puente Alto y San Bernardo)", "Pensada para una sesión de 120 minutos sin experiencia previa en SIG"],
     titulo: "Mapeo de variables censales en el Gran Santiago",
     resumen: "Clase de análisis espacial cuantitativo con datos del Censo 2024, para el Magíster en Metodologías Críticas de la USACH.",
     descripcion: "Material docente que enseña a usar mapas como herramienta de análisis en ciencias sociales, sin experiencia previa en SIG ni programación. Pregunta guía: ¿dónde se concentran las personas de 60 años o más en el Gran Santiago y qué patrón territorial muestran?",
@@ -128,3 +160,11 @@ window.PROYECTOS = [
     destacado: false
   }
 ];
+
+/* Tipos de trabajo: los filtros y la leyenda se generan solo con los tipos que estén en uso */
+window.TIPOS = {
+  caso: { nombre: "Caso aplicado", plural: "Casos aplicados", descripcion: "Responde a una necesidad o pregunta real y tiene un uso concreto." },
+  prototipo: { nombre: "Proyecto funcional", plural: "Proyectos funcionales", descripcion: "Está en línea y funciona, con mejoras pendientes para profesionalizarlo." },
+  demostracion: { nombre: "Demostración técnica", plural: "Demostraciones técnicas", descripcion: "Ejemplo acotado de una técnica o visualización." },
+  exploracion: { nombre: "Exploración", plural: "Exploraciones", descripcion: "Prueba o aprendizaje personal, sin despliegue ni validación." }
+};

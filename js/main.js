@@ -3,6 +3,8 @@
   "use strict";
 
   var proyectos = window.PROYECTOS || [];
+  var TIPOS = window.TIPOS || {};
+  function nombreTipo(t) { return (TIPOS[t] && TIPOS[t].nombre) || t || ""; }
   var CATEGORIAS = {
     movilidad: "Movilidad y transporte",
     territorio: "Territorio y comunidad",
@@ -98,26 +100,30 @@
     var barra = el("div", { clase: "navegador__barra" }, [
       el("i"), el("i"), el("i"), el("span", { clase: "navegador__url", texto: dominio(p.enlace) })
     ]);
-    var etiquetas = el("div", { clase: "etiquetas" }, p.etiquetas.slice(0, 3).map(function (t) {
-      return el("span", { texto: t });
-    }));
+    var meta = el("p", { clase: "proyecto__meta" }, [
+      el("span", { clase: "tipo tipo--" + p.tipo, texto: nombreTipo(p.tipo) }),
+      p.estado ? el("span", { clase: "estado", texto: p.estado }) : null
+    ]);
+    var etiquetas = el("p", { clase: "proyecto__tec", texto: p.etiquetas.slice(0, 4).join(" · ") });
+    var detalle = el("button", { type: "button", clase: "btn btn--secundario", texto: "Ver detalle" });
+    detalle.addEventListener("click", function (e) { e.stopPropagation(); abrirFicha(p.id); });
     var acciones = el("div", { clase: "proyecto__acciones" }, [
-      botonEnlace(p.enlace, "Abrir proyecto ↗", true),
+      detalle,
+      botonEnlace(p.enlace, "Abrir ↗", true),
       p.codigo ? botonEnlace(p.codigo, "Código", false) : null
     ]);
-    var art = el("article", { clase: "proyecto", tabindex: "0", role: "button", "aria-label": "Ver detalle de " + p.titulo, "data-id": p.id }, [
-      p.destacado ? el("span", { clase: "destacado", texto: "Destacado" }) : null,
+    var art = el("article", { clase: "proyecto", "data-id": p.id }, [
       el("div", { clase: "navegador" }, [barra, el("div", { clase: "proyecto__img" }, [img])]),
       el("div", { clase: "proyecto__cuerpo" }, [
-        etiquetas,
+        meta,
         el("h3", { texto: p.titulo }),
         el("p", { texto: p.resumen }),
+        etiquetas,
         acciones
       ])
     ]);
-    art.addEventListener("click", function () { abrirFicha(p.id); });
-    art.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirFicha(p.id); }
+    art.addEventListener("click", function (e) {
+      if (!e.target.closest("a, button")) abrirFicha(p.id);
     });
     return art;
   }
@@ -125,20 +131,37 @@
   function pintar(filtro) {
     grilla.textContent = "";
     proyectos
-      .filter(function (p) { return filtro === "todos" || p.categorias.indexOf(filtro) !== -1; })
+      .filter(function (p) { return filtro === "todos" || p.tipo === filtro; })
       .forEach(function (p) { grilla.appendChild(tarjeta(p)); });
   }
 
-  var botonesFiltro = document.querySelectorAll(".filtro");
-  botonesFiltro.forEach(function (b) {
-    b.addEventListener("click", function () {
-      botonesFiltro.forEach(function (x) {
-        x.classList.toggle("activo", x === b);
-        x.setAttribute("aria-pressed", x === b ? "true" : "false");
-      });
-      pintar(b.getAttribute("data-filtro"));
-    });
+  // Leyenda y filtros: solo con los tipos que tienen al menos un trabajo
+  var tiposUsados = Object.keys(TIPOS).filter(function (t) {
+    return proyectos.some(function (p) { return p.tipo === t; });
   });
+  var leyenda = document.getElementById("tipos");
+  tiposUsados.forEach(function (t) {
+    leyenda.appendChild(el("div", {}, [
+      el("dt", {}, [el("span", { clase: "tipo tipo--" + t, texto: TIPOS[t].nombre })]),
+      el("dd", { texto: TIPOS[t].descripcion })
+    ]));
+  });
+  var cajaFiltros = document.getElementById("filtros");
+  [["todos", "Todos"]].concat(tiposUsados.map(function (t) { return [t, TIPOS[t].plural]; }))
+    .forEach(function (f, i) {
+      var n = f[0] === "todos" ? proyectos.length : proyectos.filter(function (p) { return p.tipo === f[0]; }).length;
+      var b = el("button", { type: "button", clase: "filtro" + (i === 0 ? " activo" : ""), "aria-pressed": i === 0 ? "true" : "false", "data-filtro": f[0] }, [
+        document.createTextNode(f[1] + " "), el("span", { clase: "filtro__n", texto: "(" + n + ")" })
+      ]);
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(cajaFiltros.children, function (x) {
+          x.classList.toggle("activo", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        pintar(f[0]);
+      });
+      cajaFiltros.appendChild(b);
+    });
   pintar("todos");
 
   // ---------- Ficha ampliada (modal) ----------
@@ -158,6 +181,13 @@
     document.getElementById("modal-titulo").textContent = p.titulo;
     document.getElementById("modal-descripcion").textContent = p.descripcion;
     document.getElementById("modal-datos").textContent = p.datos;
+    document.getElementById("modal-estado").textContent = nombreTipo(p.tipo) + (p.estado ? " · " + p.estado : "");
+    document.getElementById("modal-problema").textContent = p.problema || "";
+    document.getElementById("modal-aporte").textContent = p.aportacion || "";
+    document.getElementById("modal-aporte-bloque").hidden = !p.aportacion;
+    var lim = document.getElementById("modal-limites");
+    lim.textContent = "";
+    (p.limites || []).forEach(function (l) { lim.appendChild(el("li", { texto: l })); });
     document.getElementById("modal-aviso").hidden = !p.streamlit;
 
     var etq = document.getElementById("modal-etiquetas");
@@ -180,7 +210,7 @@
 
     var botones = document.getElementById("modal-botones");
     botones.textContent = "";
-    botones.appendChild(botonEnlace(p.enlace, "Abrir proyecto ↗", true));
+    botones.appendChild(botonEnlace(p.enlace, "Abrir ↗", true));
     if (p.codigo) botones.appendChild(botonEnlace(p.codigo, "Ver código", false));
 
     if (typeof modal.showModal === "function") modal.showModal();
