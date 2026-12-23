@@ -127,7 +127,7 @@ window.PROYECTOS = [
     id: "plataforma-vocacional",
     rol: "Proyecto personal, de principio a fin",
     alcance: "52 carreras de ingeniería en 5 universidades de Santiago",
-    leyendas: ["Portada con las cifras de la plataforma: 52 carreras, 5 universidades y 7 áreas", "Explorador de carreras por área, con vacantes y puntajes de corte"],
+    leyendas: ["Portada con las cifras de la plataforma: 52 carreras, 5 universidades y 7 áreas", "Explorador de carreras por área, con buscador y filtros"],
     tipo: "prototipo",
     estado: "Terminado",
     problema: "La información para elegir y postular a ingeniería está repartida entre muchas fuentes y es difícil de comparar.",
