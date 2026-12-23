@@ -24,6 +24,11 @@
     return nodo;
   }
 
+  // Texto alternativo de una captura: su leyenda si existe
+  function textoAlt(p, i) {
+    return (p.leyendas && p.leyendas[i]) ? "Captura de " + p.titulo + ": " + p.leyendas[i] : "Captura " + (i + 1) + " de " + p.titulo;
+  }
+
   function dominio(url) {
     try { var u = new URL(url); return u.host + u.pathname.replace(/\/$/, ""); }
     catch (e) { return url; }
@@ -52,9 +57,18 @@
   // ---------- Menú en celular ----------
   var menu = document.getElementById("menu");
   var btnMenu = document.getElementById("btn-menu");
+  function cerrarMenu() {
+    menu.classList.remove("abierto");
+    btnMenu.setAttribute("aria-expanded", "false");
+  }
   btnMenu.addEventListener("click", function () {
     var abierto = menu.classList.toggle("abierto");
     btnMenu.setAttribute("aria-expanded", abierto ? "true" : "false");
+    // Lleva el foco al primer enlace: el menú está antes del botón en el orden de tabulación
+    if (abierto) menu.querySelector("a").focus();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.classList.contains("abierto")) { cerrarMenu(); btnMenu.focus(); }
   });
   menu.addEventListener("click", function (e) {
     if (e.target.tagName === "A") {
@@ -86,17 +100,19 @@
   // ---------- Tarjetas de proyectos ----------
   var grilla = document.getElementById("grilla-proyectos");
 
-  function botonEnlace(url, texto, primario) {
+  // Botón que abre un sitio externo en otra pestaña. "detalle" completa el nombre accesible.
+  function botonEnlace(url, texto, primario, detalle) {
     var a = el("a", {
       href: url, target: "_blank", rel: "noopener",
-      clase: "btn " + (primario ? "btn--primario" : "btn--secundario"), texto: texto
-    });
+      clase: "btn " + (primario ? "btn--primario" : "btn--secundario")
+    }, [document.createTextNode(texto + " "), el("span", { "aria-hidden": "true", texto: "↗" })]);
+    if (detalle) a.setAttribute("aria-label", texto + " " + detalle + " (se abre en otra pestaña)");
     a.addEventListener("click", function (e) { e.stopPropagation(); });
     return a;
   }
 
   function tarjeta(p) {
-    var img = el("img", { src: p.imagenes[0], alt: "Captura de " + p.titulo, loading: "lazy", width: "1200", height: "750" });
+    var img = el("img", { src: p.imagenes[0], alt: textoAlt(p, 0), loading: "lazy", width: "1200", height: "750" });
     var barra = el("div", { clase: "navegador__barra" }, [
       el("i"), el("i"), el("i"), el("span", { clase: "navegador__url", texto: dominio(p.enlace) })
     ]);
@@ -105,12 +121,16 @@
       p.estado ? el("span", { clase: "estado", texto: p.estado }) : null
     ]);
     var etiquetas = el("p", { clase: "proyecto__tec", texto: p.etiquetas.slice(0, 4).join(" · ") });
-    var detalle = el("button", { type: "button", clase: "btn btn--secundario", texto: "Ver detalle" });
+    var datos = el("dl", { clase: "proyecto__datos" }, [
+      p.rol ? el("div", {}, [el("dt", { texto: "Mi rol" }), el("dd", { texto: p.rol })]) : null,
+      p.alcance ? el("div", {}, [el("dt", { texto: "Alcance" }), el("dd", { texto: p.alcance })]) : null
+    ]);
+    var detalle = el("button", { type: "button", clase: "btn btn--secundario", texto: "Ver detalle", "aria-label": "Ver detalle de " + p.titulo });
     detalle.addEventListener("click", function (e) { e.stopPropagation(); abrirFicha(p.id); });
     var acciones = el("div", { clase: "proyecto__acciones" }, [
       detalle,
-      botonEnlace(p.enlace, "Abrir ↗", true),
-      p.codigo ? botonEnlace(p.codigo, "Código", false) : null
+      botonEnlace(p.enlace, "Abrir", true, p.titulo),
+      p.codigo ? botonEnlace(p.codigo, "Código", false, "de " + p.titulo) : null
     ]);
     var art = el("article", { clase: "proyecto", "data-id": p.id }, [
       el("div", { clase: "navegador" }, [barra, el("div", { clase: "proyecto__img" }, [img])]),
@@ -118,6 +138,7 @@
         meta,
         el("h3", { texto: p.titulo }),
         el("p", { texto: p.resumen }),
+        datos,
         etiquetas,
         acciones
       ])
@@ -169,9 +190,13 @@
   var mImg = document.getElementById("modal-img");
   var mMini = document.getElementById("modal-miniaturas");
 
+  var mLeyenda = el("p", { clase: "galeria__leyenda" });
+  mImg.insertAdjacentElement("afterend", mLeyenda);
+
   function mostrarImagen(p, i) {
     mImg.src = p.imagenes[i];
-    mImg.alt = "Captura " + (i + 1) + " de " + p.titulo;
+    mImg.alt = textoAlt(p, i);
+    mLeyenda.textContent = (p.leyendas && p.leyendas[i]) || "";
     Array.prototype.forEach.call(mMini.children, function (b, j) { b.classList.toggle("activo", i === j); });
   }
 
@@ -201,7 +226,7 @@
     mMini.textContent = "";
     if (p.imagenes.length > 1) {
       p.imagenes.forEach(function (src, i) {
-        var b = el("button", { type: "button", "aria-label": "Ver captura " + (i + 1) }, [el("img", { src: src, alt: "" })]);
+        var b = el("button", { type: "button", "aria-label": "Ver captura " + (i + 1) + ((p.leyendas && p.leyendas[i]) ? ": " + p.leyendas[i] : "") }, [el("img", { src: src, alt: "" })]);
         b.addEventListener("click", function () { mostrarImagen(p, i); });
         mMini.appendChild(b);
       });
@@ -210,8 +235,8 @@
 
     var botones = document.getElementById("modal-botones");
     botones.textContent = "";
-    botones.appendChild(botonEnlace(p.enlace, "Abrir ↗", true));
-    if (p.codigo) botones.appendChild(botonEnlace(p.codigo, "Ver código", false));
+    botones.appendChild(botonEnlace(p.enlace, "Abrir", true, p.titulo));
+    if (p.codigo) botones.appendChild(botonEnlace(p.codigo, "Ver código", false, "de " + p.titulo));
 
     if (typeof modal.showModal === "function") modal.showModal();
     else modal.setAttribute("open", "");

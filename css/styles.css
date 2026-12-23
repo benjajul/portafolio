@@ -5,8 +5,8 @@
 :root {
   --primario: #0F4C5C;
   --primario-2: #16697A;
-  --acento: #E36414;
-  --acento-hover: #C8540C;
+  --acento: #B34A0B;          /* contraste 5.4:1 sobre blanco (WCAG AA) */
+  --acento-hover: #963E09;
   --fondo: #F7F8F9;
   --fondo-alt: #EEF2F3;
   --superficie: #FFFFFF;
@@ -99,7 +99,12 @@ svg.relleno { fill: currentColor; stroke: none; }
 }
 .btn:hover { transform: translateY(-1px); }
 .btn--primario { background: var(--acento); color: #fff; }
-.btn--primario:hover { background: var(--acento-hover); box-shadow: 0 6px 18px rgba(227, 100, 20, .3); }
+.btn--primario:hover { background: var(--acento-hover); box-shadow: 0 6px 18px rgba(179, 74, 11, .3); }
+/* En modo oscuro el acento es claro: texto oscuro para mantener el contraste */
+:root[data-tema="oscuro"] .btn--primario, :root[data-tema="oscuro"] .filtro.activo { color: #0E1719; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .btn--primario, :root:not([data-tema="claro"]) .filtro.activo { color: #0E1719; }
+}
 .btn--secundario { border-color: var(--borde); color: var(--texto); background: var(--superficie); }
 .btn--secundario:hover { border-color: var(--primario); color: var(--primario); }
 .btn--claro { background: #fff; color: #0F4C5C; }
@@ -290,7 +295,12 @@ svg.relleno { fill: currentColor; stroke: none; }
 .tipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 24px; margin: 24px 0 8px; }
 .tipos dt { margin-bottom: 4px; }
 .tipos dd { margin: 0; font-size: .9rem; color: var(--texto-suave); }
-.filtro__n { opacity: .7; }
+.filtro__n { font-weight: 400; }
+.proyecto__datos { margin: 0 0 12px; display: grid; gap: 6px; font-size: .88rem; }
+.proyecto__datos div { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+.proyecto__datos dt { font-weight: 600; color: var(--texto); }
+.proyecto__datos dd { margin: 0; color: var(--texto-suave); }
+.galeria__leyenda { font-size: .85rem; color: var(--texto-suave); margin: -4px 2px 0; }
 .destacado {
   position: absolute; top: 46px; left: 12px; z-index: 1; background: var(--acento); color: #fff;
   font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .03em;
@@ -408,6 +418,11 @@ svg.relleno { fill: currentColor; stroke: none; }
   .galeria { padding: 12px; }
   .modal__texto { padding: 20px; }
   .seccion { padding: 56px 0; }
+}
+/* Pantallas muy bajas o zoom alto (400 %): la barra deja de ser fija para no tapar el contenido */
+@media (max-height: 500px) {
+  .nav { position: static; }
+  html { scroll-padding-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

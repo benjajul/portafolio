@@ -5,10 +5,15 @@
   Categorías (tema) válidas: "movilidad", "territorio", "educacion", "datos".
   Tipos válidos: ver window.TIPOS al final. "estado" es texto libre.
   "aportacion" describe qué hiciste tú; si queda vacío, la ficha no muestra esa sección.
+  "rol" y "alcance" son frases cortas que se ven en la tarjeta, sin abrir la ficha.
+  "leyendas" describe cada captura (mismo orden que "imagenes"): se usa como texto alternativo y leyenda.
 */
 window.PROYECTOS = [
   {
     id: "visor-gtfs",
+    rol: "Proyecto personal: datos, modelo y desarrollo web",
+    alcance: "126 estaciones del Metro de Santiago; combina datos observados y modelados",
+    leyendas: ["Mapa de la red de Metro con las 126 estaciones y el panel de cifras del feed GTFS", "Modelo 3D de la estación Baquedano con sus niveles, accesos y paraderos de buses cercanos"],
     tipo: "prototipo",
     estado: "En desarrollo activo",
     problema: "¿Cuánto tarda realmente una persona en llegar desde la calle hasta el andén, y qué estaciones dejan sin ruta a quien no puede usar escaleras?",
@@ -34,6 +39,9 @@ window.PROYECTOS = [
   },
   {
     id: "visores-colaboratorio",
+    rol: "Miembro del directorio: monté la plataforma y dirijo sus dos visores",
+    alcance: "Comuna de San Ramón: 117 servicios municipales y 16 hechos históricos",
+    leyendas: ["Portada del Colaboratorio Territorial Popular con su propuesta de trabajo", "Mapa de las sedes de servicios municipales de San Ramón, coloreadas por tema"],
     tipo: "caso",
     estado: "En uso",
     problema: "¿Cómo pueden las organizaciones de San Ramón consultar la historia de su territorio y los servicios municipales disponibles sin depender de herramientas técnicas?",
@@ -60,6 +68,9 @@ window.PROYECTOS = [
   },
   {
     id: "arriendo-santiago",
+    rol: "Proyecto personal, de principio a fin",
+    alcance: "Avisos de 3 portales inmobiliarios, actualizados cada semana",
+    leyendas: ["Vista de mapa con los avisos agrupados y coloreados por rango de precio", "Vista de lista con filtros de presupuesto, comuna y metro"],
     tipo: "prototipo",
     estado: "En uso · se actualiza cada semana",
     problema: "Buscar arriendo obliga a revisar varios portales por separado y casi ninguno permite filtrar por cercanía al metro.",
@@ -85,6 +96,9 @@ window.PROYECTOS = [
   },
   {
     id: "geochile-coding",
+    rol: "Proyecto personal, de principio a fin",
+    alcance: "Direcciones y coordenadas de todo Chile, con los datums oficiales",
+    leyendas: ["Portada con las dos herramientas: geocodificador de direcciones y georreferenciador de coordenadas", "Geocodificador: carga del archivo y elección de los servicios de geocodificación"],
     tipo: "prototipo",
     estado: "En uso",
     problema: "Muchos equipos reciben planillas con direcciones o coordenadas en distintos datums y no tienen cómo llevarlas a un SIG sin programar.",
@@ -111,6 +125,9 @@ window.PROYECTOS = [
   },
   {
     id: "plataforma-vocacional",
+    rol: "Proyecto personal, de principio a fin",
+    alcance: "52 carreras de ingeniería en 5 universidades de Santiago",
+    leyendas: ["Portada con las cifras de la plataforma: 52 carreras, 5 universidades y 7 áreas", "Explorador de carreras por área, con vacantes y puntajes de corte"],
     tipo: "prototipo",
     estado: "Terminado",
     problema: "La información para elegir y postular a ingeniería está repartida entre muchas fuentes y es difícil de comparar.",
@@ -136,6 +153,9 @@ window.PROYECTOS = [
   },
   {
     id: "clase-mapeo-censo",
+    rol: "Diseño del material y docencia de la clase",
+    alcance: "Gran Santiago con datos del Censo 2024, en una sesión de 120 minutos",
+    leyendas: ["Mapas del ejercicio: porcentaje de personas mayores por manzana y mapa bivariado con escolaridad", "Portada de la clase con la pregunta guía"],
     tipo: "caso",
     estado: "Dictada el 21 de octubre de 2026",
     problema: "¿Dónde se concentran las personas de 60 años o más en el Gran Santiago y qué patrón territorial muestran?",
