@@ -9,7 +9,8 @@
     movilidad: "Movilidad y transporte",
     territorio: "Territorio y comunidad",
     datos: "Herramientas de datos",
-    educacion: "Educación"
+    educacion: "Educación",
+    emprendimiento: "Emprendimiento"
   };
 
   // ---------- Utilidad: crear elementos sin innerHTML ----------

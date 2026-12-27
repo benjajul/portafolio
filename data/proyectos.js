@@ -2,7 +2,7 @@
   Proyectos del portafolio.
   Para agregar uno nuevo: copia un bloque { ... }, cambia los textos
   y deja sus capturas en assets/img/proyectos/ (formato WebP o JPG, 1200x750).
-  Categorías (tema) válidas: "movilidad", "territorio", "educacion", "datos".
+  Categorías (tema) válidas: "movilidad", "territorio", "educacion", "datos", "emprendimiento".
   Tipos válidos: ver window.TIPOS al final. "estado" es texto libre.
   "aportacion" describe qué hiciste tú; si queda vacío, la ficha no muestra esa sección.
   "rol" y "alcance" son frases cortas que se ven en la tarjeta, sin abrir la ficha.
@@ -13,24 +13,25 @@ window.PROYECTOS = [
     id: "visor-gtfs",
     rol: "Proyecto personal: datos, modelo y desarrollo web",
     alcance: "126 estaciones del Metro de Santiago; combina datos observados y modelados",
-    leyendas: ["Mapa de la red de Metro con las 126 estaciones y el panel de cifras del feed GTFS", "Modelo 3D de la estación Baquedano con sus niveles, accesos y paraderos de buses cercanos"],
+    leyendas: ["Recorrido guiado de la demanda: entradas por estación entre 6:00 y 6:30 en día laboral, con línea de tiempo", "Accesibilidad de la red: ascensores y escaleras críticos según cuántas personas dependen de ellos"],
     tipo: "prototipo",
     estado: "En desarrollo activo",
     problema: "¿Cuánto tarda realmente una persona en llegar desde la calle hasta el andén, y qué estaciones dejan sin ruta a quien no puede usar escaleras?",
     aportacion: "Proyecto personal. Nace de mi trabajo en TransApp, donde armé un sistema de grafos para visualizar los datos a medida que se ingresaban al sistema GTFS. Aquí lo desarrollé por mi cuenta con más funciones, y seguirá creciendo.",
-    limites: ["Combina datos del feed GTFS con datos modelados y simulaciones ilustrativas; cada dato indica su origen", "Los tiempos son estimaciones del modelo, no mediciones en terreno"],
+    limites: ["Combina datos observados con datos modelados; cada dato indica su origen", "Los tiempos son estimaciones del modelo, no mediciones en terreno", "La demanda es de abril de 2026 y se muestra solo agregada por estación y media hora"],
     titulo: "Metro de Santiago · Pathways 3D",
     resumen: "Visor 3D de las estaciones del Metro de Santiago construido desde el feed GTFS Pathways, con tiempos puerta a puerta y accesibilidad.",
-    descripcion: "Modela en 3D las 126 estaciones del Metro de Santiago a partir del feed GTFS (incluida la extensión Pathways) y muestra cómo se mueven las personas según la hora, el día y el tipo de usuario. Se puede recorrer con una guía o explorar libremente.",
+    descripcion: "Modela en 3D las 126 estaciones del Metro de Santiago a partir del feed GTFS (incluida la extensión Pathways) y lo cruza con la demanda real de la tarjeta bip!. Muestra cómo se mueve la gente según la hora, el día y el público, y qué ascensores o escaleras dejan sin ruta a más personas si fallan. Se puede recorrer con una guía de nueve capítulos o explorar libremente.",
     funciones: [
       "Mapa de la red con buscador de estaciones y tiempos puerta a puerta desde cualquier origen",
+      "Explorar la demanda: entradas y salidas por media hora, en día laboral, sábado o domingo, para todo público, adultos mayores o estudiantes",
+      "Accesibilidad de la red: 468 equipos críticos ordenados por cuántas personas usan los andenes que dependen de ellos",
       "Modelo 3D navegable de cada estación, con inspector de niveles, accesos, ascensores y escaleras",
-      "Ruta más rápida, matriz de accesibilidad y equipos críticos sin respaldo",
       "Tiempo hasta el tren, combinaciones y buses por período",
       "Panel de calidad del feed que ubica cada observación en el modelo"
     ],
-    datos: "Feed GTFS del Metro de Santiago (6.149 nodos, 7.388 arcos, 385 ascensores), datos modelados y demanda observada BIP!, cada uno etiquetado según su origen.",
-    etiquetas: ["GTFS", "3D", "Accesibilidad", "Transporte público"],
+    datos: "Feed GTFS del Metro de Santiago (6.149 nodos, 7.388 arcos, 385 ascensores, 443 escaleras mecánicas), tablas de viajes DTPM de abril de 2026 (transacciones bip!, solo agregados) y datos modelados, cada uno etiquetado según su origen.",
+    etiquetas: ["GTFS", "3D", "Accesibilidad", "Demanda bip!"],
     categorias: ["movilidad"],
     enlace: "https://benjajul.github.io/visor-gtfs/",
     codigo: "",
@@ -69,27 +70,28 @@ window.PROYECTOS = [
   {
     id: "arriendo-santiago",
     rol: "Proyecto personal, de principio a fin",
-    alcance: "Avisos de 3 portales inmobiliarios, actualizados cada semana",
-    leyendas: ["Vista de mapa con los avisos agrupados y coloreados por rango de precio", "Vista de lista con filtros de presupuesto, comuna y metro"],
+    alcance: "Más de 31 mil avisos de vivienda y 24 mil de autos de varios portales, cada semana",
+    leyendas: ["Portada de Radar Queltehue: elegir entre viviendas y vehículos, con el conteo de avisos de cada sección", "Buscador de arriendos en Santiago con avisos en el mapa, filtros y avisos nuevos desde la última visita"],
     tipo: "prototipo",
     estado: "En uso · se actualiza cada semana",
-    problema: "Buscar arriendo obliga a revisar varios portales por separado y casi ninguno permite filtrar por cercanía al metro.",
-    aportacion: "Proyecto personal, hecho por mí de principio a fin: recolección y limpieza semanal de los avisos, cruce con estaciones de metro, diseño de la interfaz y programación del sitio.",
-    limites: ["El precio y la disponibilidad deben confirmarse en el aviso original", "La mayoría de los avisos no trae ubicación, así que solo aparece en la lista y no en el mapa", "Depende de lo que publiquen los portales de origen"],
-    titulo: "Arriendo Santiago",
-    resumen: "Buscador que reúne más de 27 mil avisos de arriendo de tres portales, con filtros por metro, precio y características.",
-    descripcion: "Reúne en un solo lugar los avisos de arriendo de departamentos de Portal Inmobiliario, Yapo y Chilepropiedades, actualizados cada semana, para no tener que revisar los portales uno por uno.",
+    problema: "Buscar arriendo, casa o auto obliga a revisar varios portales por separado, y casi ninguno deja comparar precios ni filtrar por cercanía al metro.",
+    aportacion: "Proyecto personal, hecho por mí de principio a fin: recolección y limpieza semanal de los avisos, base histórica de precios, cruce con estaciones de metro, diseño de la interfaz y programación del sitio.",
+    limites: ["El precio y la disponibilidad deben confirmarse en el aviso original", "Muchos avisos no traen ubicación: aparecen en la lista pero no en el mapa", "Varias secciones (V Región, temporada, terrenos, bicicletas y motos) están marcadas como próximamente", "Solo lee las páginas que cada portal permite en su robots.txt"],
+    titulo: "Radar Queltehue · Arriendos, ventas y autos",
+    resumen: "Reúne avisos de arriendo, venta de viviendas y autos de varios portales en un solo buscador, actualizado cada semana y con historial de precios.",
+    descripcion: "Empezó como un buscador de arriendos en Santiago y creció a Radar Queltehue: un solo lugar para viviendas (arriendo y compra) y vehículos, con avisos de varios portales que se actualizan cada semana y enlazan siempre al aviso original. Guarda una base histórica con el precio de cada aviso por fecha.",
     funciones: [
-      "Filtros por presupuesto (con gastos comunes), comuna, línea, estación y distancia al metro",
-      "Filtros del departamento y del edificio: dormitorios, m², terraza, mascotas, ascensor, piscina y más",
-      "Vista en lista, en mapa o dividida, con clases de precio por color",
-      "Comparador de avisos y búsquedas guardadas que avisan cuando hay avisos nuevos",
-      "Atajos como 'bajo la mediana de su comuna' o 'solo dueños directos'"
+      "Arriendo de departamentos en el Gran Santiago con distancia al metro, gastos comunes y equipamiento",
+      "Compra de casas y departamentos en la RM y la V Región, con precio en UF y UF/m²",
+      "Autos y camionetas nuevos, seminuevos y usados, con precio de referencia y costo de transferencia",
+      "Vista en lista, en mapa o dividida, con aviso de los avisos nuevos desde la última visita",
+      "Base histórica: precio de cada aviso por fecha, altas y bajas, y serie semanal por comuna y tipo",
+      "Guardados en el propio navegador, sin cuentas"
     ],
-    datos: "Avisos de portales inmobiliarios recolectados semanalmente, estaciones de metro y cartografía de OpenStreetMap.",
-    etiquetas: ["Recolección de datos", "Mapas web", "OpenStreetMap", "GitHub Pages"],
+    datos: "Avisos de portales inmobiliarios y de vehículos recolectados cada semana, estaciones de metro y cartografía de OpenStreetMap.",
+    etiquetas: ["Recolección de datos", "Mapas web", "Series de precios", "GitHub Pages"],
     categorias: ["datos", "movilidad"],
-    enlace: "https://benjajul.github.io/arriendo-santiago/#vista=dividida",
+    enlace: "https://benjajul.github.io/arriendo-santiago/",
     codigo: "https://github.com/benjajul/arriendo-santiago",
     imagenes: ["assets/img/proyectos/arriendo-santiago-0.webp", "assets/img/proyectos/arriendo-santiago-1.webp"],
     destacado: false
@@ -149,6 +151,61 @@ window.PROYECTOS = [
     enlace: "https://benjajul.github.io/plataforma-vocacional/",
     codigo: "",
     imagenes: ["assets/img/proyectos/plataforma-vocacional-0.webp", "assets/img/proyectos/plataforma-vocacional-1.webp"],
+    destacado: false
+  },
+  {
+    id: "gse-peliculas",
+    rol: "Proyecto personal, de principio a fin",
+    alcance: "331 personajes de 100 películas ubicados en las 34 comunas del Gran Santiago",
+    leyendas: ["Portada de Vecinos de película: ¿dónde vivirían tus personajes favoritos?", "Catálogo de 100 películas con filtros por género, temática, época, país, premios y grupo socioeconómico"],
+    tipo: "prototipo",
+    estado: "En línea",
+    problema: "¿Cómo acercar el grupo socioeconómico y las diferencias entre comunas a personas que no leen informes técnicos?",
+    aportacion: "Proyecto personal, hecho por mí de principio a fin: modelo para estimar el grupo socioeconómico, cruce con datos por comuna y zona censal, ilustraciones, diseño y programación del sitio.",
+    limites: ["Es un juego con método, no un dato oficial: el grupo de cada personaje se infiere de la trama", "El pin cae en una zona censal donde su grupo pesa, nunca en una manzana ni en una casa"],
+    titulo: "Vecinos de película",
+    resumen: "Si los personajes del cine vivieran en Santiago, ¿en qué comuna caerían? Divulgación sobre grupos socioeconómicos y territorio, con humor.",
+    descripcion: "Toma personajes de películas conocidas, estima su grupo socioeconómico a partir de su historia (estudios, trabajo, ingreso y tamaño del hogar) y les busca comuna en Santiago cruzando ese grupo con datos de 2024 por comuna y zona censal, más sus gustos de vida. Se entra por película, por personaje o por comuna.",
+    funciones: [
+      "Ficha de cada personaje con su comuna, su sector y por qué quedó ahí; también se le puede cambiar la vida",
+      "Catálogo de películas y personajes con filtros por género, temática, época, país, premios y grupo",
+      "Mapa de las 34 comunas: quiénes vivirían ahí y qué grupos conviven",
+      "Colecciones temáticas y comparación de dos personajes",
+      "Explicación abierta de cómo se calcula y descarga de la tabla"
+    ],
+    datos: "Matriz GSE del modelo AIM 2023, GSE estimado 2024 por comuna y por 1.640 zonas censales, y límites comunales simplificados.",
+    etiquetas: ["Divulgación", "GSE", "Zonas censales", "JavaScript"],
+    categorias: ["territorio", "datos"],
+    enlace: "https://benjajul.github.io/gse-peliculas/",
+    codigo: "https://github.com/benjajul/gse-peliculas",
+    imagenes: ["assets/img/proyectos/gse-peliculas-0.webp", "assets/img/proyectos/gse-peliculas-1.webp"],
+    destacado: false
+  },
+  {
+    id: "chaka-web",
+    rol: "Emprendimiento propio: marca, sitio y herramientas",
+    alcance: "Tienda de regalos personalizados y tierra de composta, con pedidos por WhatsApp",
+    leyendas: ["Portada de CHAKA · Vidas Conectadas, marca chilena de tierra de composta y regalos gráficos", "Catálogo de regalos personalizados: poleras, tazas, chapitas y más, con filtros por tipo"],
+    tipo: "prototipo",
+    estado: "En desarrollo",
+    problema: "¿Cómo puede un emprendimiento pequeño mostrar y cotizar productos personalizados sin pagar una plataforma de comercio?",
+    aportacion: "Es mi emprendimiento. Diseñé y programé el sitio, que sigue en desarrollo.",
+    limites: ["En desarrollo: los precios están por confirmar y las imágenes son provisorias hasta tener las fotos reales", "Los pedidos se cierran por WhatsApp, no hay pago en línea"],
+    titulo: "CHAKA · Vidas Conectadas",
+    resumen: "Sitio de mi emprendimiento: regalos con identidad chilena y tierra de composta, con un estudio 3D para ver tu diseño sobre cada producto.",
+    descripcion: "CHAKA (puente, en quechua) une dos líneas: tierra de composta para cultivar incluso en un departamento y regalos gráficos personalizados. El sitio presenta ambas, muestra el catálogo y permite armar un pedido.",
+    funciones: [
+      "Catálogo de regalos personalizables (poleras, tazas, chapitas, stickers, imanes, llaveros y mousepads) con filtros",
+      "Estudio 3D «Visualiza tu diseño»: subes tu imagen y la ves sobre 13 productos, con aviso de resolución de impresión",
+      "Pedido guiado que llega armado a WhatsApp",
+      "Sección de tierra de composta y presentación del packaging de entrega"
+    ],
+    datos: "Catálogo y precios propios, modelos 3D de los productos y renders generados en Blender.",
+    etiquetas: ["Emprendimiento", "three.js", "3D", "GitHub Pages"],
+    categorias: ["emprendimiento"],
+    enlace: "https://benjajul.github.io/chaka-web/",
+    codigo: "",
+    imagenes: ["assets/img/proyectos/chaka-web-0.webp", "assets/img/proyectos/chaka-web-1.webp"],
     destacado: false
   },
   {
